@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLY | Babatunde John - Creative Developer</title>
+    <link rel="stylesheet" href="style.css">
+        <!-- Premium Font Pairing: Space Grotesk (Headings) & Inter (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- GSAP for buttery smooth animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <!-- GSAP for buttery smooth animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+
+    <!-- Ambient Aviation Network Background -->
+    <div class="ambient-background" aria-hidden="true">
+        <svg class="flight-network" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+            <path class="flight-line" d="M -200,400 C 300,300 500,800 1000,500 S 1600,200 2200,400" />
+            <circle class="flight-node node-1" cx="1000" cy="500" r="3" />
+            <path class="flight-line delay-1" d="M -200,800 C 400,900 700,400 1200,700 S 1800,900 2200,700" />
+            <circle class="flight-node node-2" cx="1200" cy="700" r="2.5" />
+            <path class="flight-line delay-2" d="M 400,-100 C 600,300 300,600 800,900 S 1400,1200 1800,1000" />
+            <circle class="flight-node node-3" cx="800" cy="900" r="3.5" />
+            <circle class="flight-traveler" r="2" fill="#00f0ff" />
+        </svg>
+    </div>
+
+    <!-- 3D Background Scene (Plane Cursor) -->
+    <div class="scene">
+        <div class="plane-container" id="plane">
+            <svg class="real-plane" viewBox="0 0 220 280" role="img" aria-label="Realistic airplane">
+                <defs>
+                    <linearGradient id="fuselage" x1="0" x2="1">
+                        <stop offset="0" stop-color="#87909a"/><stop offset="0.18" stop-color="#f8fafc"/><stop offset="0.5" stop-color="#ffffff"/><stop offset="0.82" stop-color="#e7edf2"/><stop offset="1" stop-color="#7f8994"/>
+                    </linearGradient>
+                    <linearGradient id="wing" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#dfe6ec"/><stop offset="1" stop-color="#87939f"/>
+                    </linearGradient>
+                    <linearGradient id="tail" x1="0" x2="1">
+                        <stop offset="0" stop-color="#008fc7"/><stop offset="1" stop-color="#00c8f5"/>
+                    </linearGradient>
+                    <filter id="planeShadow" x="-40%" y="-40%" width="180%" height="180%">
+                        <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#000" flood-opacity="0.55"/>
+                    </filter>
+                </defs>
+                <g filter="url(#planeShadow)">
+                    <path d="M110 12 C94 12 86 26 82 48 L68 150 L82 232 C88 251 132 251 138 232 L152 150 L138 48 C134 26 126 12 110 12Z" fill="url(#fuselage)" stroke="#cbd5dc" stroke-width="2"/>
+                    <path d="M82 112 L18 178 C10 188 15 198 28 196 L82 176Z" fill="url(#wing)" stroke="#9da9b3" stroke-width="2"/>
+                    <path d="M138 112 L202 178 C210 188 205 198 192 196 L138 176Z" fill="url(#wing)" stroke="#9da9b3" stroke-width="2"/>
+                    <path d="M82 218 L48 248 C44 252 48 258 54 258 L94 246Z" fill="#bbc5cc" stroke="#8d99a3" stroke-width="2"/>
+                    <path d="M138 218 L172 248 C176 252 172 258 166 258 L126 246Z" fill="#bbc5cc" stroke="#8d99a3" stroke-width="2"/>
+                    <path d="M110 12 C103 18 99 35 99 48 L99 91 L121 91 L121 48 C121 35 117 18 110 12Z" fill="#8badd0" opacity="0.9"/>
+                    <path d="M110 12 C106 13 103 16 101 20 C107 18 113 18 119 20 C117 16 114 13 110 12Z" fill="#d6e8f5"/>
+                    <g fill="#263745">
+                        <ellipse cx="110" cy="68" rx="4" ry="5"/><ellipse cx="110" cy="82" rx="4" ry="5"/><ellipse cx="110" cy="96" rx="4" ry="5"/><ellipse cx="110" cy="110" rx="4" ry="5"/><ellipse cx="110" cy="124" rx="4" ry="5"/><ellipse cx="110" cy="138" rx="4" ry="5"/>
+                    </g>
+                    <path d="M88 48 C93 38 101 30 106 28 L106 224 C102 238 95 244 89 232Z" fill="#ffffff" opacity="0.25"/>
+                    <path d="M104 225 C107 229 113 229 116 225 L112 252 C111 256 109 258 107 258 C105 258 103 256 102 252Z" fill="#1b2630"/>
+                    <path d="M106 258 C106 264 114 264 114 258 L114 272 L106 272Z" fill="#00c8f5"/>
+                    <path d="M82 232 L138 232 L138 238 C132 244 88 244 82 238Z" fill="url(#tail)" opacity="0.95"/>
+                </g>
+            </svg>
+        </div>
+    </div>
+
+    <!-- UI Overlay -->
+    <nav class="navbar" aria-label="Main navigation">
+       <div class="logo" aria-label="FLY Home">
+    <span class="logo-text">FLY<span class="dot">.</span></span>
+    <div class="logo-orbit" aria-hidden="true">
+        <!-- A sleek, geometric plane icon -->
+        <svg class="orbit-plane" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+        </svg>
+    </div>
+</div>
+        <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="primary-navigation">
+            <li><button class="nav-link active" type="button" data-target="home">Home</button></li>
+            <li><button class="nav-link" type="button" data-target="about">About</button></li>
+            <li><button class="nav-link" type="button" data-target="webdev">Web Dev</button></li>
+            <li><button class="nav-link" type="button" data-target="design">Design</button></li>
+            <li><button class="nav-link" type="button" data-target="contact">Contact</button></li>
+        </ul>
+    </nav>
+
+    <!-- Content Sections -->
+    <main class="content">
+        <!-- Home Section -->
+        <section id="home" class="section active home-section">
+            <div class="hero-layout">
+                <div class="hero-copy">
+                    <span class="hero-eyebrow">Full-Stack Web Developer &amp; Brand Designer</span>
+                    <h1 class="hero-title">Hi, I'm <span class="highlight">Babatunde John</span></h1>
+                    <p class="hero-subtitle">I design and develop practical, cost-effective digital experiences—bridging clean full-stack engineering with sharp brand and UI/UX design.</p>
+                    <div class="cta-buttons">
+                        <button class="btn" type="button" data-target="webdev">View My Work</button>
+                        <button class="btn btn-outline" type="button" data-target="contact">Get In Touch</button>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="flight-coordinate coordinate-top" aria-hidden="true">06° 31' N / 03° 22' E</div>
+                    <div class="featured-preview" id="featured-preview">
+                        <div class="preview-topline">
+                            <span class="preview-indicator"></span>
+                            <span>Featured Preview</span>
+                            <span class="preview-index">FLY / 01</span>
+                        </div>
+                        <div class="preview-art">
+                            <img src="assets/web/fieldrelay-cover.png" alt="FieldRelay mobile marketplace preview">
+                            <span class="preview-image-label">FIELDRELAY / MARKETPLACE</span>
+                        </div>
+                        <div class="preview-caption">
+                            <div>
+                                <span class="preview-kicker">Selected work</span>
+                                <h2>FieldRelay</h2>
+                                <p>Web platform &amp; mobile PWA</p>
+                            </div>
+                            <button class="preview-open" type="button" aria-label="Open FieldRelay case study" data-project-id="fieldrelay">↗</button>
+                        </div>
+                    </div>
+                    <div class="discipline-badge"><span aria-hidden="true">✦</span> Web Dev + Brand Design</div>
+                    <svg class="flight-path" viewBox="0 0 170 90" fill="none" aria-hidden="true">
+                        <path d="M5 78C40 78 35 15 83 15s41 60 82 60" stroke="currentColor" stroke-dasharray="3 6"/>
+                        <circle cx="5" cy="78" r="3" fill="currentColor"/>
+                        <circle cx="165" cy="75" r="3" fill="currentColor"/>
+                    </svg>
+                    <div class="flight-coordinate coordinate-bottom" aria-hidden="true">BUILD / DESIGN / DEPLOY</div>
+                </div>
+            </div>
+            <div class="core-tools" aria-label="Core development and design tools">
+                <div class="tool-group">
+                    <span class="tool-group-label">Development</span>
+                    <div class="tool-list">
+                        <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>PHP</span><span>MySQL</span><span>Bootstrap</span>
+                    </div>
+                </div>
+                <span class="tool-divider" aria-hidden="true"></span>
+                <div class="tool-group">
+                    <span class="tool-group-label">Design</span>
+                    <div class="tool-list">
+                        <span>Figma</span><span>Adobe Illustrator</span><span>Photoshop</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section about-section">
+            <div class="about-heading">
+                <span class="section-eyebrow">About me</span>
+                <h1>Engineering meets <span class="highlight">visual craft.</span></h1>
+                <p>I’m Babatunde John, working under FLY. I’m an HND graduate in Software &amp; Web Development and a freelance brand/UI designer based in Nigeria. I build end-to-end digital products—from brand identity and Figma wireframes to database-driven web apps and PWAs.</p>
+            </div>
+            <div class="discipline-grid">
+                <article class="discipline-card">
+                    <span class="discipline-number">01 / ENGINEERING</span>
+                    <h2>Software &amp; Web Engineering</h2>
+                    <p>Full-stack web platforms, REST/database architecture, responsive interfaces, and progressive web apps built for speed and usability.</p>
+                </article>
+                <article class="discipline-card">
+                    <span class="discipline-number">02 / DESIGN</span>
+                    <h2>Brand Identity &amp; UI/UX</h2>
+                    <p>Logos, visual systems, product mockups, and user-centered interfaces crafted with typography and layout precision.</p>
+                </article>
+            </div>
+            <div class="about-status" aria-label="Education, location, and availability">
+                <div><span>Education</span><strong>HND in Software &amp; Web Development</strong></div>
+                <div><span>Location</span><strong>Ibadan, Nigeria</strong></div>
+                <div><span>Status</span><strong>Available for Freelance &amp; Roles</strong></div>
+            </div>
+        </section>
+
+        <!-- Web Dev Section -->
+        <section id="webdev" class="section">
+            <h2>Web Development Projects</h2>
+            <div class="project-grid" id="web-project-grid" aria-live="polite"></div>
+        </section>
+
+        <!-- NEW: Design Section (Data-Driven) -->
+        <section id="design" class="section design-section">
+            <div class="design-heading">
+                <span class="section-eyebrow">FLY Graphics</span>
+                <h2>Graphic Design</h2>
+                <p>Selected logos, brand identities, flyers and campaign artwork. Click any piece to view it in full.</p>
+            </div>
+            <div class="design-filters" id="design-filters" role="group" aria-label="Filter design projects"></div>
+            <div class="design-grid" id="design-project-grid" aria-live="polite"></div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section contact-section">
+            <div class="contact-panel">
+                <span class="contact-eyebrow">Contact</span>
+                <h2>Have a project in mind?</h2>
+                <p class="contact-intro">I’d love to hear what you’re working on. Reach out and let’s make something useful together.</p>
+                <div class="contact-options">
+                    <a class="contact-card" href="mailto:babatundejohn448@gmail.com">
+                        <span class="contact-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none"><path d="M3.5 6.5h17v11h-17zM4 7l8 6 8-6" /></svg>
+                        </span>
+                        <span class="contact-details">
+                            <span class="contact-label">Email</span>
+                            <strong>babatundejohn448<wbr>@gmail.com</strong>
+                        </span>
+                        <span class="contact-arrow" aria-hidden="true">↗</span>
+                    </a>
+                    <a class="contact-card" href="https://wa.me/2349018924908" target="_blank" rel="noopener noreferrer" aria-label="Chat with Babatunde on WhatsApp">
+                        <span class="contact-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.5Z" /><path d="M9 8.5c.3 2 2 3.8 4.5 4.7l1.2-1 2 1c-.2 1.1-.9 1.8-2 1.8-3.4-.2-7.5-4-7.5-7.2 0-1 .7-1.8 1.7-2l1.1 2.1-.9.6Z" /></svg>
+                        </span>
+                        <span class="contact-details">
+                            <span class="contact-label">WhatsApp</span>
+                            <strong>0901 892 4908</strong>
+                        </span>
+                        <span class="contact-arrow" aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Web Dev Case Study Modal -->
+    <dialog class="case-modal" id="case-study-modal" aria-labelledby="case-modal-title">
+        <div class="case-modal-panel">
+            <button class="case-modal-close" type="button" aria-label="Close case study">&times;</button>
+            <div class="case-modal-scroll">
+                <div class="case-modal-preview project-thumbnail">
+                    <span class="thumbnail-placeholder" aria-hidden="true">Project preview coming soon</span>
+                    <img id="case-modal-image" alt="">
+                </div>
+                <div class="case-gallery" id="case-modal-gallery" role="group" aria-label="Project screenshots"></div>
+                <div class="case-modal-content">
+                    <span class="case-modal-category" id="case-modal-category"></span>
+                    <h2 id="case-modal-title"></h2>
+                    <p class="case-modal-summary" id="case-modal-summary"></p>
+                    <div class="case-study-sections">
+                        <section><h3>Problem</h3><p id="case-modal-problem"></p></section>
+                        <section><h3>Approach &amp; Tools</h3><p id="case-modal-approach"></p></section>
+                        <section><h3>Outcome / Key Features</h3><p id="case-modal-outcome"></p></section>
+                    </div>
+                    <div class="case-modal-actions">
+                        <a class="project-action primary" id="case-modal-repository" href="#" aria-disabled="true" tabindex="-1">GitHub Repository</a>
+                        <a class="project-action secondary" id="case-modal-demo" href="#" hidden>Live Demo</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- NEW: Design Detail Modal -->
+    <dialog class="design-modal" id="design-modal" aria-labelledby="design-modal-title">
+        <div class="design-modal-panel">
+            <button class="design-modal-close" type="button" aria-label="Close design detail">&times;</button>
+            <div class="design-modal-scroll">
+                <figure class="design-modal-media">
+                    <img id="design-modal-image" alt="">
+                </figure>
+                <div class="design-modal-content">
+                    <span class="design-modal-category" id="design-modal-category"></span>
+                    <h2 id="design-modal-title"></h2>
+                                        <p class="design-modal-context" id="design-modal-context" hidden></p>
+                    <p class="design-modal-description" id="design-modal-description" hidden></p>
+                    <div class="design-meta" id="design-meta-colours" hidden>
+                        <h3>Brand Colours</h3>
+                        <div class="design-palette" id="design-palette-list"></div>
+                    </div>
+                    <div class="design-meta" id="design-meta-typography" hidden>
+                        <h3>Typography</h3>
+                        <p id="design-typography-list"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Load Design Data FIRST, then Main Script -->
+    <script src="design-projects.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
