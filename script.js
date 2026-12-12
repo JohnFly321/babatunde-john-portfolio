@@ -70,7 +70,7 @@ menuToggle.addEventListener('click', () => {
 function navigateTo(targetId) {
     navItems.forEach(item => {
         item.classList.remove('active');
-        if(item.dataset.target === targetId) item.classList.add('active');
+        if(item.dataset.target === targetId || (item.dataset.target === 'work' && targetId === 'webdev')) item.classList.add('active');
     });
     sections.forEach(section => {
         if(section.id === targetId) {
@@ -84,7 +84,7 @@ function navigateTo(targetId) {
 }
 
 navItems.forEach(item => { item.addEventListener('click', () => { navigateTo(item.dataset.target); }); });
-document.querySelectorAll('.home-section [data-target]').forEach((button) => { button.addEventListener('click', () => navigateTo(button.dataset.target)); });
+document.querySelectorAll('.section [data-target]').forEach((button) => { button.addEventListener('click', () => navigateTo(button.dataset.target)); });
 document.querySelector('.preview-open').addEventListener('click', () => { openCaseStudy('fieldrelay'); });
 
 const featuredPreview = document.getElementById('featured-preview');
@@ -142,11 +142,11 @@ const projects = [
             { src: 'assets/web/flywears-storefront.png', label: 'Storefront overview', alt: 'FlyWears fashion marketplace storefront hero' },
             { src: 'assets/web/flywears-products.png', label: 'Featured product', alt: 'FlyWears product card with seller, price, and add button' }
         ],
-        techStack: ['Next.js', 'React', 'TypeScript', 'Prisma', 'Neon/PostgreSQL', 'Clerk', 'Paystack', 'UploadThing', 'Tailwind CSS'],
+        techStack: ['Next.js', 'React', 'TypeScript', 'Prisma', 'MongoDB', 'Clerk', 'Paystack', 'UploadThing', 'Tailwind CSS'],
         repositoryUrl: 'https://github.com/JohnFly321/flywears', liveDemoUrl: 'https://flywears.vercel.app/',
         caseStudy: {
             problem: 'Many fashion shoppers struggle to discover unique clothing, bags, shoes, and accessories from independent sellers across multiple sources.',
-            approach: 'Built as a full-stack Next.js marketplace using React, TypeScript, Prisma, Neon/PostgreSQL, Clerk authentication, Paystack payments, UploadThing, and Tailwind CSS.',
+            approach: 'Built as a full-stack Next.js marketplace using React, TypeScript, Prisma with MongoDB, Clerk authentication, Paystack payments, UploadThing, and Tailwind CSS.',
             outcome: 'The public storefront includes category filters for clothing, bags, shoes, and accessories, featured products, seller information, and responsive shopping pages.'
         }
     },

@@ -3,15 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FLY | Babatunde John - Creative Developer</title>
+    <title>Babatunde John | Full-Stack Web Developer &amp; Brand Designer</title>
+    <meta name="description" content="Babatunde John is a full-stack web developer and brand designer in Nigeria, building practical web applications and distinctive visual identities.">
     <link rel="stylesheet" href="style.css">
         <!-- Premium Font Pairing: Space Grotesk (Headings) & Inter (Body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
-    <!-- GSAP for buttery smooth animations -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <!-- GSAP for buttery smooth animations -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 </head>
@@ -85,7 +84,7 @@
         <ul class="nav-links" id="primary-navigation">
             <li><button class="nav-link active" type="button" data-target="home">Home</button></li>
             <li><button class="nav-link" type="button" data-target="about">About</button></li>
-            <li><button class="nav-link" type="button" data-target="webdev">Web Dev</button></li>
+            <li><button class="nav-link" type="button" data-target="work">Work</button></li>
             <li><button class="nav-link" type="button" data-target="design">Design</button></li>
             <li><button class="nav-link" type="button" data-target="contact">Contact</button></li>
         </ul>
@@ -99,9 +98,9 @@
                 <div class="hero-copy">
                     <span class="hero-eyebrow">Full-Stack Web Developer &amp; Brand Designer</span>
                     <h1 class="hero-title">Hi, I'm <span class="highlight">Babatunde John</span></h1>
-                    <p class="hero-subtitle">I design and develop practical, cost-effective digital experiences—bridging clean full-stack engineering with sharp brand and UI/UX design.</p>
+                    <p class="hero-subtitle">I build practical web applications and create distinctive brand identities and graphics that help businesses communicate clearly and grow.</p>
                     <div class="cta-buttons">
-                        <button class="btn" type="button" data-target="webdev">View My Work</button>
+                        <button class="btn" type="button" data-target="work">View My Work</button>
                         <button class="btn btn-outline" type="button" data-target="contact">Get In Touch</button>
                     </div>
                 </div>
@@ -126,7 +125,7 @@
                             <button class="preview-open" type="button" aria-label="Open FieldRelay case study" data-project-id="fieldrelay">↗</button>
                         </div>
                     </div>
-                    <div class="discipline-badge"><span aria-hidden="true">✦</span> Web Dev + Brand Design</div>
+                    <div class="discipline-badge"><span aria-hidden="true">✦</span> Web Development + Brand Design</div>
                     <svg class="flight-path" viewBox="0 0 170 90" fill="none" aria-hidden="true">
                         <path d="M5 78C40 78 35 15 83 15s41 60 82 60" stroke="currentColor" stroke-dasharray="3 6"/>
                         <circle cx="5" cy="78" r="3" fill="currentColor"/>
@@ -157,24 +156,47 @@
             <div class="about-heading">
                 <span class="section-eyebrow">About me</span>
                 <h1>Engineering meets <span class="highlight">visual craft.</span></h1>
-                <p>I’m Babatunde John, working under FLY. I’m an HND graduate in Software &amp; Web Development and a freelance brand/UI designer based in Nigeria. I build end-to-end digital products—from brand identity and Figma wireframes to database-driven web apps and PWAs.</p>
+                <p>I’m Babatunde John, a full-stack web developer and brand designer based in Nigeria. I build responsive web applications—from polished front ends to server-side features and database-backed workflows—and create distinctive visual identities and graphics that help businesses communicate consistently.</p>
             </div>
             <div class="discipline-grid">
                 <article class="discipline-card">
                     <span class="discipline-number">01 / ENGINEERING</span>
-                    <h2>Software &amp; Web Engineering</h2>
-                    <p>Full-stack web platforms, REST/database architecture, responsive interfaces, and progressive web apps built for speed and usability.</p>
+                    <h2>Full-Stack Web Development</h2>
+                    <p>Responsive web applications, database-backed platforms, and progressive web apps built to solve practical business problems.</p>
                 </article>
                 <article class="discipline-card">
-                    <span class="discipline-number">02 / DESIGN</span>
-                    <h2>Brand Identity &amp; UI/UX</h2>
-                    <p>Logos, visual systems, product mockups, and user-centered interfaces crafted with typography and layout precision.</p>
+                    <span class="discipline-number">02 / BRAND &amp; GRAPHIC DESIGN</span>
+                    <h2>Brand Identity &amp; Graphic Design</h2>
+                    <p>Logos, visual identity systems, promotional graphics, and campaign artwork designed to give brands a clear, consistent presence.</p>
                 </article>
             </div>
             <div class="about-status" aria-label="Education, location, and availability">
                 <div><span>Education</span><strong>HND in Software &amp; Web Development</strong></div>
                 <div><span>Location</span><strong>Ibadan, Nigeria</strong></div>
                 <div><span>Status</span><strong>Available for Freelance &amp; Roles</strong></div>
+            </div>
+        </section>
+
+        <!-- Work Category Selector -->
+        <section id="work" class="section work-section">
+            <div class="work-heading">
+                <span class="section-eyebrow">Selected work</span>
+                <h1>Choose what you’d like to explore.</h1>
+                <p>Browse my full-stack web projects or explore brand and graphic design work.</p>
+            </div>
+            <div class="work-grid">
+                <button class="work-choice" type="button" data-target="webdev">
+                    <span class="work-choice-number">01 / DEVELOPMENT</span>
+                    <span class="work-choice-title">Full-Stack Web Development</span>
+                    <span class="work-choice-description">Marketplaces, business platforms, and responsive web applications built from interface to database.</span>
+                    <span class="work-choice-action">Explore web projects <span aria-hidden="true">↗</span></span>
+                </button>
+                <button class="work-choice" type="button" data-target="design">
+                    <span class="work-choice-number">02 / DESIGN</span>
+                    <span class="work-choice-title">Brand &amp; Graphic Design</span>
+                    <span class="work-choice-description">Logo systems, visual identities, promotional graphics, and campaign artwork.</span>
+                    <span class="work-choice-action">Explore design work <span aria-hidden="true">↗</span></span>
+                </button>
             </div>
         </section>
 
@@ -188,7 +210,7 @@
         <section id="design" class="section design-section">
             <div class="design-heading">
                 <span class="section-eyebrow">FLY Graphics</span>
-                <h2>Graphic Design</h2>
+                <h2>Brand &amp; Graphic Design</h2>
                 <p>Selected logos, brand identities, flyers and campaign artwork. Click any piece to view it in full.</p>
             </div>
             <div class="design-filters" id="design-filters" role="group" aria-label="Filter design projects"></div>
