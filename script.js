@@ -43,9 +43,9 @@ function animatePlane() {
         }
         plane.style.transform = `translate3d(${cursorX - 22}px, ${cursorY - 28}px, 0) rotateZ(${planeHeading}deg)`;
     }
-    requestAnimationFrame(animatePlane);
+    if (isFinePointer) requestAnimationFrame(animatePlane);
 }
-animatePlane();
+if (isFinePointer) animatePlane();
 
 // 2. Navigation & Section Switching
 const navItems = document.querySelectorAll('.nav-link');
@@ -75,7 +75,9 @@ function navigateTo(targetId) {
     sections.forEach(section => {
         if(section.id === targetId) {
             section.style.display = 'block';
-            gsap.fromTo(section, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" });
+            if (window.gsap) {
+                window.gsap.fromTo(section, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" });
+            }
         } else {
             section.style.display = 'none';
         }
@@ -472,6 +474,9 @@ if (designFilters && designGrid && designModal) {
     const designPaletteList = document.getElementById('design-palette-list');
     const designMetaTypography = document.getElementById('design-meta-typography');
     const designTypographyList = document.getElementById('design-typography-list');
+    const designAssetPath = (imagePath, size) => imagePath
+        .replace(/^assets\/design\//, `assets/design/${size}/`)
+        .replace(/\.(?:jpe?g|png)$/i, '.webp');
     let designReturnFocus = null;
     let activeDesignFilter = 'all';
 
@@ -490,7 +495,7 @@ if (designFilters && designGrid && designModal) {
         fallback.textContent = 'Artwork unavailable';
         fallback.hidden = true;
         const image = document.createElement('img');
-        image.src = project.image;
+        image.src = designAssetPath(project.image, 'thumbnails');
         image.alt = project.alt || project.title;
         image.loading = 'lazy';
         image.addEventListener('error', () => { image.hidden = true; fallback.hidden = false; }, { once: true });
@@ -574,7 +579,7 @@ if (designFilters && designGrid && designModal) {
         if (!project) return;
         const rules = designDetailRules[project.category] || { description: true, colours: true, typography: true };
         designReturnFocus = document.activeElement;
-        designModalImage.src = project.image;
+        designModalImage.src = designAssetPath(project.image, 'optimized');
         designModalImage.alt = project.alt || project.title;
         document.getElementById('design-modal-category').textContent = categoryLabels.get(project.category);
         document.getElementById('design-modal-title').textContent = project.title;
@@ -639,4 +644,4 @@ function animateBackground() {
     }
     requestAnimationFrame(animateBackground);
 }
-animateBackground();
+if (window.matchMedia('(pointer: fine)').matches) animateBackground();

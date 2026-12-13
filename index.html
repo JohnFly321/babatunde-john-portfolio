@@ -6,13 +6,13 @@
     <title>Babatunde John | Full-Stack Web Developer &amp; Brand Designer</title>
     <meta name="description" content="Babatunde John is a full-stack web developer and brand designer in Nigeria, building practical web applications and distinctive visual identities.">
     <link rel="stylesheet" href="style.css">
-        <!-- Premium Font Pairing: Space Grotesk (Headings) & Inter (Body) -->
+    <!-- Fonts load after the local page styles so they cannot delay first paint. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"></noscript>
 
-    <!-- GSAP for buttery smooth animations -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
 </head>
 <body>
 
@@ -113,7 +113,7 @@
                             <span class="preview-index">FLY / 01</span>
                         </div>
                         <div class="preview-art">
-                            <img src="assets/web/fieldrelay-cover.png" alt="FieldRelay mobile marketplace preview">
+                            <img src="assets/web/fieldrelay-cover.png" alt="FieldRelay mobile marketplace preview" fetchpriority="high">
                             <span class="preview-image-label">FIELDRELAY / MARKETPLACE</span>
                         </div>
                         <div class="preview-caption">
