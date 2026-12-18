@@ -87,9 +87,103 @@ function navigateTo(targetId) {
 
 navItems.forEach(item => { item.addEventListener('click', () => { navigateTo(item.dataset.target); }); });
 document.querySelectorAll('.section [data-target]').forEach((button) => { button.addEventListener('click', () => navigateTo(button.dataset.target)); });
-document.querySelector('.preview-open').addEventListener('click', () => { openCaseStudy('fieldrelay'); });
 
 const featuredPreview = document.getElementById('featured-preview');
+const featuredImage = featuredPreview?.querySelector('.preview-art img');
+const featuredLabel = featuredPreview?.querySelector('.preview-image-label');
+const featuredCaption = featuredPreview?.querySelector('.preview-caption');
+const featuredKicker = featuredPreview?.querySelector('.preview-kicker');
+const featuredTitle = featuredPreview?.querySelector('.preview-caption h2');
+const featuredDescription = featuredPreview?.querySelector('.preview-caption p');
+const featuredOpen = featuredPreview?.querySelector('.preview-open');
+const featuredDots = featuredPreview?.querySelector('.preview-dots');
+const featuredIndex = featuredPreview?.querySelector('.preview-index');
+
+const featuredSlides = [
+    { type: 'web', id: 'fieldrelay', title: 'FieldRelay', description: 'Web platform & mobile PWA', label: 'FIELDRELAY / MARKETPLACE', image: 'assets/web/fieldrelay-cover.png', index: 'FLY / 01' },
+    { type: 'design', id: 'dara-food', title: 'Dara Food', description: 'Logo & brand identity', label: 'DARA FOOD / BRAND IDENTITY', image: 'assets/design/thumbnails/logos/dara-food.webp', index: 'FLY / 02' },
+    { type: 'web', id: 'flywears', title: 'FlyWears', description: 'E-commerce marketplace', label: 'FLYWEARS / FASHION MARKETPLACE', image: 'assets/web/flywears-cover.png', index: 'FLY / 03' },
+    { type: 'design', id: 'bukky-hair', title: 'Bukky Hair', description: 'Promotional graphic design', label: 'BUKKY HAIR / PROMOTIONAL DESIGN', image: 'assets/design/thumbnails/beauty-lifestyle/bukky-hair.webp', index: 'FLY / 04' },
+    { type: 'web', id: 'skillbridge', title: 'SkillBridge', description: 'Recruitment platform', label: 'SKILLBRIDGE / RECRUITMENT PLATFORM', image: 'assets/web/skillbridge-cover.png', index: 'FLY / 05' },
+    { type: 'design', id: 'nexora', title: 'Nexora', description: 'Logo & visual identity', label: 'NEXORA / TECHNOLOGY BRAND', image: 'assets/design/thumbnails/logos/nexora.webp', index: 'FLY / 06' }
+];
+
+let featuredSlideIndex = 0;
+let featuredTimer = null;
+let featuredHovered = false;
+
+function showFeaturedSlide(index, animate = true) {
+    if (!featuredPreview || !featuredSlides[index]) return;
+    featuredSlideIndex = (index + featuredSlides.length) % featuredSlides.length;
+    const slide = featuredSlides[featuredSlideIndex];
+    const update = () => {
+        featuredImage.src = slide.image;
+        featuredImage.alt = `${slide.title} featured preview`;
+        featuredLabel.textContent = slide.label;
+        featuredTitle.textContent = slide.title;
+        featuredDescription.textContent = slide.description;
+        featuredIndex.textContent = slide.index;
+        featuredOpen.dataset.projectId = slide.id;
+        featuredOpen.dataset.featuredType = slide.type;
+        featuredOpen.setAttribute('aria-label', slide.type === 'web' ? `Open ${slide.title} case study` : `View ${slide.title} design`);
+        featuredDots.querySelectorAll('.preview-dot').forEach((dot, dotIndex) => {
+            const active = dotIndex === featuredSlideIndex;
+            dot.classList.toggle('active', active);
+            dot.setAttribute('aria-selected', String(active));
+            dot.tabIndex = active ? 0 : -1;
+        });
+        featuredPreview.dataset.featuredType = slide.type;
+        featuredPreview.querySelector('.preview-art').classList.remove('is-changing');
+        featuredCaption.classList.remove('is-changing');
+    };
+    if (animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        featuredPreview.querySelector('.preview-art').classList.add('is-changing');
+        featuredCaption.classList.add('is-changing');
+        window.setTimeout(update, 260);
+    } else {
+        update();
+    }
+}
+
+if (featuredPreview) {
+    featuredSlides.forEach((slide, index) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'preview-dot';
+        dot.setAttribute('role', 'tab');
+        dot.setAttribute('aria-label', `Show ${slide.title}`);
+        dot.addEventListener('click', () => {
+            showFeaturedSlide(index);
+            restartFeaturedTimer();
+        });
+        featuredDots.append(dot);
+    });
+    featuredOpen.addEventListener('click', () => {
+        if (featuredOpen.dataset.featuredType === 'design') {
+            navigateTo('design');
+            window.setTimeout(() => {
+                const designTitle = featuredTitle.textContent;
+                const designCard = [...document.querySelectorAll('.design-card-button')]
+                    .find((button) => button.getAttribute('aria-label') === `View ${designTitle}`);
+                designCard?.click();
+            }, 100);
+            return;
+        }
+        openCaseStudy(featuredOpen.dataset.projectId);
+    });
+
+    function restartFeaturedTimer() {
+        window.clearInterval(featuredTimer);
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.hidden || featuredHovered) return;
+        featuredTimer = window.setInterval(() => showFeaturedSlide(featuredSlideIndex + 1), 4200);
+    }
+    featuredPreview.addEventListener('mouseenter', () => { featuredHovered = true; window.clearInterval(featuredTimer); });
+    featuredPreview.addEventListener('mouseleave', () => { featuredHovered = false; restartFeaturedTimer(); });
+    document.addEventListener('visibilitychange', restartFeaturedTimer);
+    showFeaturedSlide(0, false);
+    restartFeaturedTimer();
+}
+
 if (window.matchMedia('(pointer: fine)').matches) {
     featuredPreview.addEventListener('pointermove', (event) => {
         const bounds = featuredPreview.getBoundingClientRect();
