@@ -160,7 +160,6 @@ if (featuredPreview) {
     });
     featuredOpen.addEventListener('click', () => {
         if (featuredOpen.dataset.featuredType === 'design') {
-            navigateTo('design');
             window.setTimeout(() => {
                 const designTitle = featuredTitle.textContent;
                 const designCard = [...document.querySelectorAll('.design-card-button')]
