@@ -515,7 +515,21 @@ if (designFilters && designGrid && designModal) {
     }
 
     function renderDesignGrid() {
-        const items = activeDesignFilter === 'all' ? validDesignProjects : validDesignProjects.filter((project) => project.category === activeDesignFilter);
+        const designPriority = {
+            logos: 1,
+            promotional: 2,
+            'beauty-lifestyle': 3,
+            food: 4,
+            birthdays: 5,
+            campaigns: 6,
+            others: 7
+        };
+        const items = activeDesignFilter === 'all'
+            ? [...validDesignProjects].sort((first, second) => {
+                const categoryOrder = (designPriority[first.category] || 99) - (designPriority[second.category] || 99);
+                return categoryOrder || first.title.localeCompare(second.title);
+            })
+            : validDesignProjects.filter((project) => project.category === activeDesignFilter);
         if (!items.length) {
             const empty = document.createElement('p');
             empty.className = 'design-empty';
