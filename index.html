@@ -64,44 +64,6 @@
         </svg>
     </div>
 
-    <!-- 3D Background Scene (Plane Cursor) -->
-    <div class="scene">
-        <div class="plane-container" id="plane">
-            <svg class="real-plane" viewBox="0 0 220 280" role="img" aria-label="Realistic airplane">
-                <defs>
-                    <linearGradient id="fuselage" x1="0" x2="1">
-                        <stop offset="0" stop-color="#87909a"/><stop offset="0.18" stop-color="#f8fafc"/><stop offset="0.5" stop-color="#ffffff"/><stop offset="0.82" stop-color="#e7edf2"/><stop offset="1" stop-color="#7f8994"/>
-                    </linearGradient>
-                    <linearGradient id="wing" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0" stop-color="#dfe6ec"/><stop offset="1" stop-color="#87939f"/>
-                    </linearGradient>
-                    <linearGradient id="tail" x1="0" x2="1">
-                        <stop offset="0" stop-color="#008fc7"/><stop offset="1" stop-color="#00c8f5"/>
-                    </linearGradient>
-                    <filter id="planeShadow" x="-40%" y="-40%" width="180%" height="180%">
-                        <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#000" flood-opacity="0.55"/>
-                    </filter>
-                </defs>
-                <g filter="url(#planeShadow)">
-                    <path d="M110 12 C94 12 86 26 82 48 L68 150 L82 232 C88 251 132 251 138 232 L152 150 L138 48 C134 26 126 12 110 12Z" fill="url(#fuselage)" stroke="#cbd5dc" stroke-width="2"/>
-                    <path d="M82 112 L18 178 C10 188 15 198 28 196 L82 176Z" fill="url(#wing)" stroke="#9da9b3" stroke-width="2"/>
-                    <path d="M138 112 L202 178 C210 188 205 198 192 196 L138 176Z" fill="url(#wing)" stroke="#9da9b3" stroke-width="2"/>
-                    <path d="M82 218 L48 248 C44 252 48 258 54 258 L94 246Z" fill="#bbc5cc" stroke="#8d99a3" stroke-width="2"/>
-                    <path d="M138 218 L172 248 C176 252 172 258 166 258 L126 246Z" fill="#bbc5cc" stroke="#8d99a3" stroke-width="2"/>
-                    <path d="M110 12 C103 18 99 35 99 48 L99 91 L121 91 L121 48 C121 35 117 18 110 12Z" fill="#8badd0" opacity="0.9"/>
-                    <path d="M110 12 C106 13 103 16 101 20 C107 18 113 18 119 20 C117 16 114 13 110 12Z" fill="#d6e8f5"/>
-                    <g fill="#263745">
-                        <ellipse cx="110" cy="68" rx="4" ry="5"/><ellipse cx="110" cy="82" rx="4" ry="5"/><ellipse cx="110" cy="96" rx="4" ry="5"/><ellipse cx="110" cy="110" rx="4" ry="5"/><ellipse cx="110" cy="124" rx="4" ry="5"/><ellipse cx="110" cy="138" rx="4" ry="5"/>
-                    </g>
-                    <path d="M88 48 C93 38 101 30 106 28 L106 224 C102 238 95 244 89 232Z" fill="#ffffff" opacity="0.25"/>
-                    <path d="M104 225 C107 229 113 229 116 225 L112 252 C111 256 109 258 107 258 C105 258 103 256 102 252Z" fill="#1b2630"/>
-                    <path d="M106 258 C106 264 114 264 114 258 L114 272 L106 272Z" fill="#00c8f5"/>
-                    <path d="M82 232 L138 232 L138 238 C132 244 88 244 82 238Z" fill="url(#tail)" opacity="0.95"/>
-                </g>
-            </svg>
-        </div>
-    </div>
-
     <!-- UI Overlay -->
     <nav class="navbar" aria-label="Main navigation">
         <button class="logo" type="button" aria-label="Go to home" data-target="home">
@@ -251,7 +213,7 @@
             <div class="design-heading">
                 <span class="section-eyebrow">FLY Graphics</span>
                 <h2>Brand &amp; Graphic Design</h2>
-                <p>Selected logo, brand identity, promotional and campaign work. I created every design shown here. Click a piece to view it in full.</p>
+                <p>A considered selection of original identity, promotional and campaign work. Start with featured projects or browse the complete collection by discipline.</p>
             </div>
             <div class="design-filters" id="design-filters" role="group" aria-label="Filter design projects"></div>
             <div class="design-grid" id="design-project-grid" aria-live="polite"></div>
@@ -355,16 +317,20 @@
             <div class="design-modal-scroll">
                 <figure class="design-modal-media">
                     <img id="design-modal-image" alt="">
+                    <span class="design-modal-fallback" id="design-modal-fallback" hidden>Artwork unavailable</span>
                 </figure>
+                <div class="design-gallery" id="design-modal-gallery" role="group" aria-label="Project artwork"></div>
                 <div class="design-modal-content">
                     <span class="design-modal-category" id="design-modal-category"></span>
                     <h2 id="design-modal-title"></h2>
                     <p class="design-modal-role"><strong>My role:</strong> Design and artwork by Babatunde John.</p>
                     <p class="design-modal-context" id="design-modal-context" hidden></p>
                     <p class="design-modal-description" id="design-modal-description" hidden></p>
+                    <div class="design-case-study" id="design-case-study" hidden></div>
                     <div class="design-meta" id="design-meta-colours" hidden>
-                        <h3>Brand Colours</h3>
+                        <h3>Colour References</h3>
                         <div class="design-palette" id="design-palette-list"></div>
+                        <p class="design-palette-note">HEX values are representative visual references, not source-file colour specifications.</p>
                     </div>
                     <div class="design-meta" id="design-meta-typography" hidden>
                         <h3>Typography</h3>

@@ -1,11 +1,11 @@
 window.FLY_DESIGN_CATEGORIES = [
-    { id: 'logos',            label: 'Logo Design & Brand Identity' },
-    { id: 'promotional',      label: 'Commercial & Promotional Designs' },
-    { id: 'birthdays',        label: 'Birthday & Celebration Flyers' },
-    { id: 'campaigns',        label: 'Student Campaign & Election Designs' },
-    { id: 'food',             label: 'Food & Restaurant Designs' },
-    { id: 'beauty-lifestyle', label: 'Beauty, Fashion & Lifestyle Designs' },
-    { id: 'others',           label: 'Other Works' }
+    { id: 'featured',         label: 'Featured Projects' },
+    { id: 'logos',            label: 'Brand Identity & Logo Design' },
+    { id: 'promotional',      label: 'Commercial & Promotional Design' },
+    { id: 'beauty-lifestyle', label: 'Beauty, Fashion & Lifestyle' },
+    { id: 'food',             label: 'Food & Restaurant Design' },
+    { id: 'campaigns',        label: 'Campaign & Event Design' },
+    { id: 'others',           label: 'Other Creative Work' }
 ];
 
 window.FLY_DESIGN_PROJECTS = [
@@ -14,6 +14,8 @@ window.FLY_DESIGN_PROJECTS = [
         id: 'bukky-hair',
         title: 'Bukky Hair',
         category: 'beauty-lifestyle',
+        featured: true,
+        featuredOrder: 4,
         image: 'assets/design/beauty-lifestyle/bukky-hair.jpg',
         context: 'Bukky Hair’s flyer pairs three model portraits with a clear menu of wig and styling services. Gold framing supports the premium look, while delivery and ordering details are easy to find.',
         colours: [] // Add your HEX codes here, e.g., ['#D4AF37', '#111111']
@@ -77,43 +79,54 @@ window.FLY_DESIGN_PROJECTS = [
 
     // ─── CAMPAIGNS ───────────────────────────────────────────────────────
     {
-        id: 'campaign-flyer',
-        title: 'Campaign Flyer',
+        id: 'student-election-campaign',
+        title: 'Student Election Campaign',
         category: 'campaigns',
+        featured: true,
+        featuredOrder: 7,
         image: 'assets/design/campaigns/campaign-flyer.jpg',
-        context: 'This student-election graphic puts the candidate’s portrait and request for support up front, with the campaign message and 2025/26 student-government details arranged around them. Green-and-white styling keeps the information clear.',
-        colours: [] 
-    },
-    {
-        id: 'declaration-of-intent',
-        title: 'Declaration Of Intent',
-        category: 'campaigns',
-        image: 'assets/design/campaigns/declaration-of-intent.jpg',
-        context: 'A campaign statement set in navy, magenta and white, with the candidate’s portrait and name alongside the longer declaration. Voting details and campaign hashtags are placed at the end, giving the page a clear finish.',
-        colours: [] 
-    },
-    {
-        id: 'goodwill-flyer',
-        title: 'Goodwill Flyer',
-        category: 'campaigns',
-        image: 'assets/design/campaigns/goodwill-flyer.jpg',
-        context: 'A student-union goodwill flyer congratulating students on completing their exams. The message shares space with the candidate’s portrait and campaign identity, so the greeting and call to vote are both easy to spot.',
-        colours: [] 
-    },
-    {
-        id: 'welfare-director',
-        title: 'Welfare Director',
-        category: 'campaigns',
-        image: 'assets/design/campaigns/welfare-director.jpg',
-        context: 'This Welfare Director campaign flyer pairs the candidate’s portrait with the line “Your welfare is not a promise, it is a duty.” The role, candidate name and voting cue are given strong, separate emphasis.',
-        colours: [] 
+        alt: 'Student Union Government campaign flyer with a candidate portrait, campaign message and 2025/2026 session details',
+        context: 'A coordinated campaign set presented through four supplied pieces: campaign flyer, declaration of intent, goodwill flyer and Welfare Director design.',
+        gallery: [
+            {
+                image: 'assets/design/campaigns/campaign-flyer.jpg',
+                title: 'Campaign Flyer',
+                alt: 'Student Union Government campaign flyer with a candidate portrait, campaign message and 2025/2026 session details'
+            },
+            {
+                image: 'assets/design/campaigns/declaration-of-intent.jpg',
+                title: 'Declaration of Intent',
+                alt: 'Student election declaration of intent with the candidate’s portrait and campaign statement'
+            },
+            {
+                image: 'assets/design/campaigns/goodwill-flyer.jpg',
+                title: 'Goodwill Flyer',
+                alt: 'Student election goodwill flyer with the candidate’s portrait and message to students'
+            },
+            {
+                image: 'assets/design/campaigns/welfare-director.jpg',
+                title: 'Welfare Director',
+                alt: 'Welfare Director campaign flyer featuring the candidate’s portrait and welfare message'
+            }
+        ],
+        caseStudy: {
+            overview: 'Four student-election pieces are grouped as one campaign project: a campaign flyer, declaration of intent, goodwill flyer and Welfare Director design.',
+            objective: 'Communicate the candidate’s identity, campaign messages, welfare role and student-facing goodwill message across the supplied pieces.',
+            direction: 'The layouts use candidate portraits, names and campaign copy as recurring identifiers. Individual compositions and colour treatments vary by piece.',
+            concept: 'The set moves between a campaign introduction, a longer declaration, a goodwill message and a role-focused welfare appeal.',
+            typography: 'The artwork combines prominent display lettering with supporting campaign copy. Original font names were not supplied.',
+            applications: 'Four supplied campaign graphics are available in the artwork viewer. No print, social-media placement or campaign outcome information was supplied.',
+            note: 'To complete this case study, add the candidate’s approved role/title, campaign dates, intended formats and any additional original campaign artwork.'
+        }
     },
 
     // ─── FOOD & RESTAURANT ───────────────────────────────────────────────
     {
         id: 'chop-and-chill',
-        title: 'Chop And Chill',
+        title: 'Chop and Chill',
         category: 'food',
+        featured: true,
+        featuredOrder: 5,
         image: 'assets/design/food/chop-and-chill.png',
         context: 'Chop and Chill’s flyer introduces its Nigerian kitchen and delivery services, from dine-in and takeaway to catering and online orders. Food photography, a clear service list and location details make the offer straightforward to browse.',
         colours: [] 
@@ -146,6 +159,8 @@ window.FLY_DESIGN_PROJECTS = [
         id: 'sweetcrust-atelier',
         title: 'Sweetcrust Atelier',
         category: 'food',
+        featured: true,
+        featuredOrder: 6,
         image: 'assets/design/food/sweetcrust-atelier.jpg',
         context: 'Sweetcrust Atelier’s flyer puts a celebration cake at the centre, then lists custom pastry orders, pickup and delivery. Pink tones, clear service panels and visible ordering details give the bakery offer a lively, cohesive presentation.',
         colours: [] 
@@ -164,13 +179,25 @@ window.FLY_DESIGN_PROJECTS = [
         id: 'dara-food',
         title: 'Dara Food',
         category: 'logos',
+        featured: true,
+        featuredOrder: 1,
         image: 'assets/design/logos/dara-food.jpg',
-        context: 'A compact identity for Dara Food, with a clear wordmark and a restrained green, red and black palette. The simple treatment can carry across menus, packaging and social posts.',
+        context: 'The supplied Dara Food artwork is a logo lockup with a prominent wordmark, food-related graphic motifs and the “Good Food, Good Mood” tagline in green, red and black.',
         colours: [
             { name: 'Forest Green', hex: '#205040' },
             { name: 'Tomato Red', hex: '#C04030' },
             { name: 'Ink Black', hex: '#171717' }
-        ]
+        ],
+        caseStudy: {
+            overview: 'The supplied Dara Food artwork is a food-brand logo lockup with a prominent wordmark and accompanying graphic motifs.',
+            objective: 'Give the Dara Food name a distinct food-related identity that can be read clearly in the supplied logo artwork.',
+            direction: 'A dark green and red palette sits on a light background. The wordmark is paired with leaf-like and spoon imagery.',
+            concept: 'The capital D is integrated with a flowing food motif, while a spoon reinforces the food association. The name and “Good Food, Good Mood” line complete the lockup.',
+            typography: 'The artwork combines expressive script lettering with a simpler supporting wordmark and spaced tagline. Original font names were not supplied.',
+            variations: 'One logo lockup is present in the supplied artwork. Separate alternate or responsive logo variations were not provided.',
+            applications: 'No packaging, menu, stationery or other brand-application artwork was supplied.',
+            note: 'Add the original vector logo, confirmed colour values, typeface names and any real brand applications to complete this case study.'
+        }
     },
     {
         id: 'fly-graphics',
@@ -214,6 +241,8 @@ window.FLY_DESIGN_PROJECTS = [
         id: 'nexora',
         title: 'Nexora',
         category: 'logos',
+        featured: true,
+        featuredOrder: 2,
         image: 'assets/design/logos/nexora.jpg',
         context: 'Nexora’s identity pairs sharp, modern lettering with a cool indigo-and-blue palette. The clean structure gives the technology brand a distinct look while keeping the name legible at smaller sizes.',
         colours: [
@@ -221,24 +250,40 @@ window.FLY_DESIGN_PROJECTS = [
             { name: 'Royal Indigo', hex: '#302060' },
             { name: 'Digital Blue', hex: '#3080C0' },
             { name: 'Soft White', hex: '#F4F5FA' }
-        ]
+        ],
+        caseStudy: {
+            overview: 'The supplied Nexora artwork presents a digital-solutions identity with a symbol, wordmark and tagline.',
+            objective: 'Present the Nexora name and digital-solutions descriptor together in a clear, technology-oriented logo composition.',
+            direction: 'The artwork uses a dark navy field, white lettering and indigo-to-blue accents in the geometric symbol and corner shapes.',
+            concept: 'Two opposing chevron forms create the symbol beside the uppercase NEXORA wordmark; a spaced “Digital Solutions” descriptor and “Innovate · Automate · Grow” line support it.',
+            typography: 'The wordmark uses geometric uppercase lettering, with a lighter, widely tracked descriptor. Original font names were not supplied.',
+            variations: 'One wide logo composition is present in the supplied artwork. Separate icon-only, stacked or light-background variations were not provided.',
+            applications: 'No stationery, product interface or other brand-application artwork was supplied.',
+            note: 'Add the original vector logo, confirmed colour values, typeface names and any real brand applications to complete this case study.'
+        }
     },
 
     // ─── OTHER WORKS ─────────────────────────────────────────────────────
     {
-        id: 'fame-crown-letter-head',
-        title: 'Fame Crown Letter Head',
-        category: 'others',
-        image: 'assets/design/others/fame-crown-letter-head.jpg',
-        context: 'Famecrown’s letterhead places the company mark and contact details in a blue-and-orange header, leaving a broad, uncluttered area for correspondence. A faint logo watermark carries the identity through the page.',
-        colours: [] 
-    },
-    {
         id: 'famecrown',
         title: 'Famecrown',
         category: 'others',
+        featured: true,
+        featuredOrder: 8,
         image: 'assets/design/others/famecrown.jpg',
-        context: 'Famecrown Ltd.’s company overview combines a construction-site image with a list of the group’s business lines. Blue-and-orange sections give the varied services structure, while the contact block is easy to locate.',
+        context: 'Two supplied Famecrown pieces are grouped here: a company overview and a matching letterhead.',
+        gallery: [
+            {
+                image: 'assets/design/others/famecrown.jpg',
+                title: 'Company Overview',
+                alt: 'Famecrown company overview with construction imagery, business lines and contact information'
+            },
+            {
+                image: 'assets/design/others/fame-crown-letter-head.jpg',
+                title: 'Letterhead',
+                alt: 'Famecrown letterhead with company branding and a broad correspondence area'
+            }
+        ],
         colours: [] 
     },
     {
@@ -260,7 +305,7 @@ window.FLY_DESIGN_PROJECTS = [
     {
         id: 'kairos',
         title: 'Kairos',
-        category: 'others',
+        category: 'campaigns',
         image: 'assets/design/others/kairos.png',
         context: 'A church youth event poster built around the theme “Kairos: God’s appointed time.” A running figure and oversized clock reinforce the idea, while the date, venue, programme and speakers are arranged in separate sections.',
         colours: [] 
@@ -286,6 +331,8 @@ window.FLY_DESIGN_PROJECTS = [
         id: 'footie-empire',
         title: 'Footie Empire',
         category: 'promotional',
+        featured: true,
+        featuredOrder: 3,
         image: 'assets/design/promotional/footie-empire.png',
         context: 'Footie Empire’s flyer pairs large shoe imagery with a four-photo product grid showing different styles. The product list and social and contact details are separated below, making the range and ways to reach the shop easy to scan.',
         colours: [] 
@@ -308,7 +355,7 @@ window.FLY_DESIGN_PROJECTS = [
     },
     {
         id: 'redmi-14c',
-        title: 'Redmi 14c',
+        title: 'Redmi 14C',
         category: 'promotional',
         image: 'assets/design/promotional/redmi-14c.jpg',
         context: 'The Redmi 14C promotion sets clean product renders against a deep-blue background and gives the listed specifications their own column. A clear “Shop Now” prompt anchors the bottom of the layout.',

@@ -1,53 +1,4 @@
-// 1. Plane Cursor
-const plane = document.getElementById('plane');
-let targetX = window.innerWidth / 2;
-let targetY = window.innerHeight / 2;
-let cursorX = targetX;
-let cursorY = targetY;
-let isFinePointer = window.matchMedia('(pointer: fine)').matches;
-let planeHeading = 0;
-let flightTimer;
-let landingTimer;
-
-document.addEventListener('pointermove', (e) => {
-    if (!isFinePointer || e.pointerType !== 'mouse') return;
-    targetX = e.clientX;
-    targetY = e.clientY;
-    plane.style.opacity = '1';
-    plane.classList.add('is-flying');
-    window.clearTimeout(flightTimer);
-    flightTimer = window.setTimeout(() => plane.classList.remove('is-flying'), 140);
-});
-
-document.addEventListener('mouseleave', () => { plane.style.opacity = '0'; });
-
-document.addEventListener('pointerdown', (event) => {
-    if (!isFinePointer || event.pointerType !== 'mouse') return;
-    targetX = event.clientX;
-    targetY = event.clientY;
-    plane.style.opacity = '1';
-    plane.classList.remove('is-landing');
-    window.clearTimeout(landingTimer);
-    window.requestAnimationFrame(() => plane.classList.add('is-landing'));
-    landingTimer = window.setTimeout(() => plane.classList.remove('is-landing'), 700);
-});
-
-function animatePlane() {
-    const deltaX = targetX - cursorX;
-    const deltaY = targetY - cursorY;
-    cursorX += deltaX * 0.35;
-    cursorY += deltaY * 0.35;
-    if (isFinePointer) {
-        if (Math.hypot(deltaX, deltaY) > 0.5) {
-            planeHeading = Math.atan2(deltaY, deltaX) * (180 / Math.PI) + 90;
-        }
-        plane.style.transform = `translate3d(${cursorX - 22}px, ${cursorY - 28}px, 0) rotateZ(${planeHeading}deg)`;
-    }
-    if (isFinePointer) requestAnimationFrame(animatePlane);
-}
-if (isFinePointer) animatePlane();
-
-// 2. Navigation & Section Switching
+// 1. Navigation & Section Switching
 const navItems = document.querySelectorAll('.nav-link');
 const sections = document.querySelectorAll('.section');
 const navbar = document.querySelector('.navbar');
@@ -102,11 +53,11 @@ const featuredIndex = featuredPreview?.querySelector('.preview-index');
 
 const featuredSlides = [
     { type: 'web', id: 'fieldrelay', title: 'FieldRelay', description: 'Web platform & mobile PWA', label: 'FIELDRELAY / MARKETPLACE', image: 'assets/web/fieldrelay-cover.png', index: 'FLY / 01' },
-    { type: 'design', id: 'dara-food', title: 'Dara Food', description: 'Logo & brand identity', label: 'DARA FOOD / BRAND IDENTITY', image: 'assets/design/thumbnails/logos/dara-food.webp', index: 'FLY / 02' },
+    { type: 'design', id: 'dara-food', title: 'Dara Food', description: 'Logo & brand identity', label: 'DARA FOOD / BRAND IDENTITY', image: 'assets/design/optimized/logos/dara-food.webp', index: 'FLY / 02' },
     { type: 'web', id: 'flywears', title: 'FlyWears', description: 'E-commerce marketplace', label: 'FLYWEARS / FASHION MARKETPLACE', image: 'assets/web/flywears-cover.png', index: 'FLY / 03' },
-    { type: 'design', id: 'bukky-hair', title: 'Bukky Hair', description: 'Promotional graphic design', label: 'BUKKY HAIR / PROMOTIONAL DESIGN', image: 'assets/design/thumbnails/beauty-lifestyle/bukky-hair.webp', index: 'FLY / 04' },
+    { type: 'design', id: 'bukky-hair', title: 'Bukky Hair', description: 'Promotional graphic design', label: 'BUKKY HAIR / PROMOTIONAL DESIGN', image: 'assets/design/optimized/beauty-lifestyle/bukky-hair.webp', index: 'FLY / 04' },
     { type: 'web', id: 'skillbridge', title: 'SkillBridge', description: 'Recruitment platform', label: 'SKILLBRIDGE / RECRUITMENT PLATFORM', image: 'assets/web/skillbridge-cover.png', index: 'FLY / 05' },
-    { type: 'design', id: 'nexora', title: 'Nexora', description: 'Logo & visual identity', label: 'NEXORA / TECHNOLOGY BRAND', image: 'assets/design/thumbnails/logos/nexora.webp', index: 'FLY / 06' }
+    { type: 'design', id: 'nexora', title: 'Nexora', description: 'Logo & visual identity', label: 'NEXORA / TECHNOLOGY BRAND', image: 'assets/design/optimized/logos/nexora.webp', index: 'FLY / 06' }
 ];
 
 let featuredSlideIndex = 0;
@@ -175,12 +126,7 @@ if (featuredPreview) {
     });
     featuredOpen.addEventListener('click', () => {
         if (featuredOpen.dataset.featuredType === 'design') {
-            window.setTimeout(() => {
-                const designTitle = featuredTitle.textContent;
-                const designCard = [...document.querySelectorAll('.design-card-button')]
-                    .find((button) => button.getAttribute('aria-label') === `View ${designTitle}`);
-                designCard?.click();
-            }, 100);
+            window.openDesignProject?.(featuredOpen.dataset.projectId);
             return;
         }
         openCaseStudy(featuredOpen.dataset.projectId);
@@ -227,7 +173,9 @@ if (window.matchMedia('(pointer: fine)').matches) {
 document.addEventListener('click', (event) => { if (!navbar.contains(event.target)) closeMenu(); });
 document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
-        if (caseModal && caseModal.open) { caseModal.close(); } else { closeMenu(); }
+        if (designModal && designModal.open) { designModal.close(); }
+        else if (caseModal && caseModal.open) { caseModal.close(); }
+        else { closeMenu(); }
     }
 });
 
@@ -356,7 +304,6 @@ const projects = [
 
 const webProjectGrid = document.getElementById('web-project-grid');
 const caseModal = document.getElementById('case-study-modal');
-const planeScene = document.querySelector('.scene');
 const caseModalImage = document.getElementById('case-modal-image');
 const caseModalGallery = document.getElementById('case-modal-gallery');
 const caseModalPlaceholder = document.querySelector('.case-modal-preview .thumbnail-placeholder');
@@ -529,7 +476,6 @@ function openCaseStudy(projectId) {
         demoLink.removeAttribute('rel');
     }
     caseModal.showModal();
-    caseModal.append(plane);
     document.body.classList.add('modal-open');
     caseModalClose.focus({ preventScroll: true });
     caseModalScroll.scrollTop = 0;
@@ -553,7 +499,6 @@ caseModalClose.addEventListener('click', () => caseModal.close());
 caseModal.addEventListener('click', (event) => { if (event.target === caseModal) caseModal.close(); });
 caseModal.addEventListener('close', () => {
     document.body.classList.remove('modal-open');
-    planeScene.append(plane);
     if (modalReturnFocus instanceof HTMLElement) modalReturnFocus.focus();
 });
 document.getElementById('case-modal-repository').addEventListener('click', (event) => {
@@ -575,7 +520,6 @@ if (designFilters && designGrid && designModal) {
     const designDetailRules = {
         'logos':            { description: true,  colours: true,  typography: true },
         'promotional':      { description: true,  colours: true,  typography: true },
-        'birthdays':        { description: false, colours: false, typography: false },
         'campaigns':        { description: true,  colours: false, typography: false },
         'food':             { description: true,  colours: true,  typography: true },
         'beauty-lifestyle': { description: true,  colours: true,  typography: true },
@@ -592,6 +536,9 @@ if (designFilters && designGrid && designModal) {
     const designModalClose = document.querySelector('.design-modal-close');
     const designModalScroll = document.querySelector('.design-modal-scroll');
     const designModalDescription = document.getElementById('design-modal-description');
+    const designModalFallback = document.getElementById('design-modal-fallback');
+    const designModalGallery = document.getElementById('design-modal-gallery');
+    const designCaseStudy = document.getElementById('design-case-study');
     const designMetaColours = document.getElementById('design-meta-colours');
     const designPaletteList = document.getElementById('design-palette-list');
     const designMetaTypography = document.getElementById('design-meta-typography');
@@ -600,7 +547,16 @@ if (designFilters && designGrid && designModal) {
         .replace(/^assets\/design\//, `assets/design/${size}/`)
         .replace(/\.(?:jpe?g|png)$/i, '.webp');
     let designReturnFocus = null;
-    let activeDesignFilter = 'all';
+    let activeDesignFilter = 'featured';
+
+    designModalImage.addEventListener('error', () => {
+        designModalImage.hidden = true;
+        designModalFallback.hidden = false;
+    });
+    designModalImage.addEventListener('load', () => {
+        designModalImage.hidden = false;
+        designModalFallback.hidden = true;
+    });
 
     function createDesignCard(project) {
         const card = document.createElement('article');
@@ -617,16 +573,19 @@ if (designFilters && designGrid && designModal) {
         fallback.textContent = 'Artwork unavailable';
         fallback.hidden = true;
         const image = document.createElement('img');
-        image.src = designAssetPath(project.image, 'thumbnails');
-        image.alt = project.alt || project.title;
+        image.src = designAssetPath(project.image, 'optimized');
+        image.alt = project.alt || project.context || `${project.title} — ${categoryLabels.get(project.category)}`;
         image.loading = 'lazy';
+        image.decoding = 'async';
         image.addEventListener('error', () => { image.hidden = true; fallback.hidden = false; }, { once: true });
         media.append(image, fallback);
         const info = document.createElement('span');
         info.className = 'design-card-info';
         const category = document.createElement('span');
         category.className = 'design-card-category';
-        category.textContent = categoryLabels.get(project.category);
+        category.textContent = project.featured
+            ? `Featured · ${categoryLabels.get(project.category)}`
+            : categoryLabels.get(project.category);
         const title = document.createElement('span');
         title.className = 'design-card-title';
         title.textContent = project.title;
@@ -637,25 +596,22 @@ if (designFilters && designGrid && designModal) {
     }
 
     function renderDesignGrid() {
-        const designPriority = {
-            logos: 1,
-            promotional: 2,
-            'beauty-lifestyle': 3,
-            food: 4,
-            birthdays: 5,
-            campaigns: 6,
-            others: 7
-        };
-        const items = activeDesignFilter === 'all'
-            ? [...validDesignProjects].sort((first, second) => {
-                const categoryOrder = (designPriority[first.category] || 99) - (designPriority[second.category] || 99);
-                return categoryOrder || first.title.localeCompare(second.title);
-            })
-            : validDesignProjects.filter((project) => project.category === activeDesignFilter);
+        const designPriority = ['logos', 'promotional', 'beauty-lifestyle', 'food', 'campaigns', 'others'];
+        const items = activeDesignFilter === 'featured'
+            ? validDesignProjects
+                .filter((project) => project.featured)
+                .sort((first, second) => (first.featuredOrder || 99) - (second.featuredOrder || 99))
+            : activeDesignFilter === 'all'
+                ? [...validDesignProjects].sort((first, second) => {
+                    if (first.featured !== second.featured) return first.featured ? -1 : 1;
+                    const categoryOrder = designPriority.indexOf(first.category) - designPriority.indexOf(second.category);
+                    return categoryOrder || first.title.localeCompare(second.title);
+                })
+                : validDesignProjects.filter((project) => project.category === activeDesignFilter);
         if (!items.length) {
             const empty = document.createElement('p');
             empty.className = 'design-empty';
-            empty.textContent = activeDesignFilter === 'all' ? 'Design works will appear here once published.' : 'No designs published in this category yet.';
+            empty.textContent = 'No designs are available in this category yet.';
             designGrid.replaceChildren(empty);
             return;
         }
@@ -667,7 +623,7 @@ if (designFilters && designGrid && designModal) {
     }
 
     function renderDesignFilters() {
-        const filters = [{ id: 'all', label: 'All Works' }, ...designCategories];
+        const filters = [{ id: 'all', label: 'All Work' }, ...designCategories];
         const buttons = filters.map((filter) => {
             const button = document.createElement('button');
             button.className = 'filter-button';
@@ -710,25 +666,81 @@ if (designFilters && designGrid && designModal) {
         return designPaletteList.children.length > 0;
     }
 
+    function renderDesignCaseStudy(caseStudy) {
+        const fields = [
+            ['Project overview', 'overview'],
+            ['Design objective', 'objective'],
+            ['Creative direction', 'direction'],
+            ['Design concept', 'concept'],
+            ['Typography', 'typography'],
+            ['Logo variations', 'variations'],
+            ['Brand applications', 'applications'],
+            ['Details to add', 'note']
+        ];
+        const sections = fields
+            .filter(([, key]) => caseStudy && caseStudy[key])
+            .map(([label, key]) => {
+                const section = document.createElement('section');
+                const heading = document.createElement('h3');
+                const paragraph = document.createElement('p');
+                heading.textContent = label;
+                paragraph.textContent = caseStudy[key];
+                section.append(heading, paragraph);
+                return section;
+            });
+        designCaseStudy.replaceChildren(...sections);
+        designCaseStudy.hidden = sections.length === 0;
+    }
+
+    function renderDesignGallery(project) {
+        const artworks = Array.isArray(project.gallery) && project.gallery.length
+            ? project.gallery
+            : [{ image: project.image, title: project.title, alt: project.alt || project.context || project.title }];
+        const showGallery = artworks.length > 1;
+        designModalGallery.hidden = !showGallery;
+        designModalGallery.replaceChildren();
+        const showArtwork = (artwork) => {
+            designModalImage.hidden = false;
+            designModalFallback.hidden = true;
+            designModalImage.alt = artwork.alt || artwork.title || project.title;
+            designModalImage.src = artwork.image;
+        };
+        artworks.forEach((artwork, index) => {
+            if (showGallery) {
+                const button = document.createElement('button');
+                button.className = 'design-gallery-button';
+                button.type = 'button';
+                button.textContent = artwork.title || `Artwork ${index + 1}`;
+                button.setAttribute('aria-pressed', String(index === 0));
+                button.addEventListener('click', () => {
+                    showArtwork(artwork);
+                    designModalGallery.querySelectorAll('.design-gallery-button').forEach((galleryButton) => {
+                        galleryButton.setAttribute('aria-pressed', String(galleryButton === button));
+                    });
+                });
+                designModalGallery.append(button);
+            }
+        });
+        showArtwork(artworks[0]);
+    }
+
     function openDesignDetail(projectId) {
         const project = validDesignProjects.find((item) => item.id === projectId);
         if (!project) return;
         const rules = designDetailRules[project.category] || { description: true, colours: true, typography: true };
         designReturnFocus = document.activeElement;
-        designModalImage.src = designAssetPath(project.image, 'optimized');
-        designModalImage.alt = project.alt || project.title;
+        renderDesignGallery(project);
         document.getElementById('design-modal-category').textContent = categoryLabels.get(project.category);
         document.getElementById('design-modal-title').textContent = project.title;
-                // Render Context (Design Goal)
         const contextEl = document.getElementById('design-modal-context');
         const hasContext = Boolean(project.context);
         contextEl.hidden = !hasContext;
         if (hasContext) contextEl.textContent = project.context;
 
-        // Render Description (Fallback if no context)
         const hasDescription = rules.description && Boolean(project.description);
         designModalDescription.hidden = !hasDescription;
         if (hasDescription) designModalDescription.textContent = project.description;
+        renderDesignCaseStudy(project.caseStudy);
         const hasColours = rules.colours && Array.isArray(project.colours) && project.colours.length > 0;
         designMetaColours.hidden = hasColours ? !renderPalette(project.colours) : true;
         const typography = Array.isArray(project.typography) ? project.typography.filter(Boolean).join(' · ') : (project.typography || '');
@@ -736,7 +748,6 @@ if (designFilters && designGrid && designModal) {
         designMetaTypography.hidden = !hasTypography;
         if (hasTypography) designTypographyList.textContent = typography;
         designModal.showModal();
-        designModal.append(plane);
         document.body.classList.add('modal-open');
         designModalClose.focus({ preventScroll: true });
         designModalScroll.scrollTop = 0;
@@ -745,11 +756,12 @@ if (designFilters && designGrid && designModal) {
         }
     }
 
+    window.openDesignProject = openDesignDetail;
+
     designModalClose.addEventListener('click', () => designModal.close());
     designModal.addEventListener('click', (event) => { if (event.target === designModal) designModal.close(); });
     designModal.addEventListener('close', () => {
         document.body.classList.remove('modal-open');
-        planeScene.append(plane);
         if (designReturnFocus instanceof HTMLElement) designReturnFocus.focus();
     });
 
