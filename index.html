@@ -3,22 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Babatunde John | Full-Stack Web Developer &amp; Brand Designer</title>
-    <meta name="description" content="Full-stack web developer and brand designer based in Ibadan, Nigeria. Explore web apps, brand identities and graphic design, and contact Babatunde about projects or roles.">
+    <title>Babatunde John | Software Developer &amp; Visual Designer</title>
+    <meta name="description" content="Babatunde John is a software developer and visual designer in Ibadan, Nigeria. Explore independently built web applications, brand identity work and graphic design.">
     <link rel="canonical" href="https://babatunde-john-portfolio.vercel.app/">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="en_NG">
-    <meta property="og:title" content="Babatunde John | Full-Stack Web Developer &amp; Brand Designer">
-    <meta property="og:description" content="Full-stack web developer and brand designer based in Ibadan, Nigeria. Explore web apps, brand identities and graphic design, and get in touch about projects or roles.">
+    <meta property="og:title" content="Babatunde John | Software Developer &amp; Visual Designer">
+    <meta property="og:description" content="Software developer and visual designer in Ibadan, Nigeria. Explore independently built web applications, brand identity work and graphic design.">
     <meta property="og:url" content="https://babatunde-john-portfolio.vercel.app/">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="https://babatunde-john-portfolio.vercel.app/assets/og-preview.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:alt" content="Babatunde John, a software developer and visual designer, with examples of web and graphic design work">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://babatunde-john-portfolio.vercel.app/assets/og-preview.png">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <script type="application/ld+json">
         {
             "@context": "https://schema.org",
             "@type": "Person",
             "name": "Babatunde John",
             "url": "https://babatunde-john-portfolio.vercel.app/",
-            "jobTitle": "Full-Stack Web Developer and Brand Designer",
+            "jobTitle": "Software Developer and Visual Designer",
             "address": {
                 "@type": "PostalAddress",
                 "addressLocality": "Ibadan",
@@ -27,6 +34,7 @@
             "knowsAbout": [
                 "Full-stack web development",
                 "Web application development",
+                "PHP development",
                 "Brand identity design",
                 "Graphic design"
             ]
@@ -96,15 +104,14 @@
 
     <!-- UI Overlay -->
     <nav class="navbar" aria-label="Main navigation">
-       <div class="logo" aria-label="FLY Home">
-    <span class="logo-text">FLY<span class="dot">.</span></span>
-    <div class="logo-orbit" aria-hidden="true">
-        <!-- A sleek, geometric plane icon -->
-        <svg class="orbit-plane" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
-        </svg>
-    </div>
-</div>
+        <button class="logo" type="button" aria-label="Go to home" data-target="home">
+            <span class="logo-text">FLY<span class="dot">.</span></span>
+            <div class="logo-orbit" aria-hidden="true">
+                <svg class="orbit-plane" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                </svg>
+            </div>
+        </button>
         <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation">
             <span></span><span></span><span></span>
         </button>
@@ -123,12 +130,16 @@
         <section id="home" class="section active home-section">
             <div class="hero-layout">
                 <div class="hero-copy">
-                    <span class="hero-eyebrow">Full-Stack Web Developer &amp; Brand Designer</span>
+                    <span class="hero-eyebrow">Software Developer &amp; Visual Designer</span>
                     <h1 class="hero-title">Hi, I'm <span class="highlight">Babatunde John</span></h1>
-                    <p class="hero-subtitle">I build practical web applications and create distinctive brand identities and graphics that help businesses communicate clearly and grow.</p>
+                    <p class="hero-subtitle">I build responsive web applications and create visual identities and graphics for brands. Explore my development and design work below.</p>
                     <div class="cta-buttons">
                         <button class="btn" type="button" data-target="work">View My Work</button>
-                        <button class="btn btn-outline" type="button" data-target="contact">Get In Touch</button>
+                        <button class="btn btn-outline" type="button" data-target="contact">Let's Work Together</button>
+                    </div>
+                    <div class="discipline-shortcuts" aria-label="Explore a discipline">
+                        <button type="button" data-target="webdev">Web development <span aria-hidden="true">↗</span></button>
+                        <button type="button" data-target="design">Graphic design <span aria-hidden="true">↗</span></button>
                     </div>
                 </div>
                 <div class="hero-visual">
@@ -152,6 +163,7 @@
                             <button class="preview-open" type="button" aria-label="Open FieldRelay case study" data-project-id="fieldrelay">↗</button>
                         </div>
                         <div class="preview-dots" aria-label="Featured work slides" role="tablist"></div>
+                        <button class="preview-rotation" type="button" aria-label="Pause featured work rotation" aria-pressed="false">Pause</button>
                     </div>
                     <div class="discipline-badge"><span aria-hidden="true">✦</span> Web Development + Brand Design</div>
                     <svg class="flight-path" viewBox="0 0 170 90" fill="none" aria-hidden="true">
@@ -166,7 +178,7 @@
                 <div class="tool-group">
                     <span class="tool-group-label">Development</span>
                     <div class="tool-list">
-                        <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>PHP</span><span>MySQL</span><span>Bootstrap</span>
+                        <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>TypeScript</span><span>PHP</span><span>React</span><span>Next.js</span><span>MySQL</span><span>MongoDB</span><span>Bootstrap</span><span>Tailwind CSS</span>
                     </div>
                 </div>
                 <span class="tool-divider" aria-hidden="true"></span>
@@ -183,8 +195,8 @@
         <section id="about" class="section about-section">
             <div class="about-heading">
                 <span class="section-eyebrow">About me</span>
-                <h1>Engineering meets <span class="highlight">visual craft.</span></h1>
-                <p>I’m Babatunde John, a full-stack web developer and brand designer based in Nigeria. I build responsive web applications, from polished front ends to server-side features and database-backed workflows. I also create distinctive visual identities and graphics that help businesses communicate consistently.</p>
+                <h1>Software development and <span class="highlight">visual design.</span></h1>
+                <p>I’m Babatunde John, a software developer and visual designer based in Ibadan, Nigeria. I build responsive web applications with front-end, server-side and database features, and create visual identities and graphics for brands. I work on both disciplines independently and keep developing my skills through hands-on projects. I’m open to collaborating with remote teams.</p>
             </div>
             <div class="discipline-grid">
                 <article class="discipline-card">
@@ -195,13 +207,13 @@
                 <article class="discipline-card">
                     <span class="discipline-number">02 / BRAND &amp; GRAPHIC DESIGN</span>
                     <h2>Brand Identity &amp; Graphic Design</h2>
-                    <p>Logos, visual identity systems, promotional graphics, and campaign artwork designed to give brands a clear, consistent presence.</p>
+                    <p>Logo design, visual identity, promotional graphics and campaign artwork. Each design shown here is my own work.</p>
                 </article>
             </div>
             <div class="about-status" aria-label="Education, location, and availability">
-                <div><span>Education</span><strong>HND in Software &amp; Web Development</strong></div>
+                <div><span>Education</span><strong>HND in Software and Web Development</strong></div>
                 <div><span>Location</span><strong>Ibadan, Nigeria</strong></div>
-                <div><span>Status</span><strong>Available for Freelance &amp; Roles</strong></div>
+                <div><span>Availability</span><strong>Open to remote roles and freelance projects</strong></div>
             </div>
         </section>
 
@@ -210,7 +222,7 @@
             <div class="work-heading">
                 <span class="section-eyebrow">Selected work</span>
                 <h1>Choose what you’d like to explore.</h1>
-                <p>Browse projects that I designed and developed independently, or explore my brand and graphic design work.</p>
+                <p>My development projects and graphic design work are organized separately, so you can go straight to the work most relevant to you.</p>
             </div>
             <div class="work-grid">
                 <button class="work-choice" type="button" data-target="webdev">
@@ -239,7 +251,7 @@
             <div class="design-heading">
                 <span class="section-eyebrow">FLY Graphics</span>
                 <h2>Brand &amp; Graphic Design</h2>
-                <p>Selected logos, brand identities, flyers and campaign artwork. Click any piece to view it in full.</p>
+                <p>Selected logo, brand identity, promotional and campaign work. I created every design shown here. Click a piece to view it in full.</p>
             </div>
             <div class="design-filters" id="design-filters" role="group" aria-label="Filter design projects"></div>
             <div class="design-grid" id="design-project-grid" aria-live="polite"></div>
@@ -250,7 +262,7 @@
             <div class="contact-panel">
                 <span class="contact-eyebrow">Contact</span>
                 <h2>Have a project in mind?</h2>
-                <p class="contact-intro">I’d love to hear what you’re working on. Reach out and let’s make something useful together.</p>
+                <p class="contact-intro">I’m open to remote web development roles, graphic design opportunities and freelance projects. Email or message me to discuss a role or brief.</p>
                 <div class="contact-options">
                     <a class="contact-card" href="mailto:babatundejohn448@gmail.com">
                         <span class="contact-icon" aria-hidden="true">
@@ -321,6 +333,7 @@
                     <span class="case-modal-category" id="case-modal-category"></span>
                     <h2 id="case-modal-title"></h2>
                     <p class="case-modal-summary" id="case-modal-summary"></p>
+                    <p class="case-modal-role"><strong>My role:</strong> I designed and developed this project independently.</p>
                     <div class="case-study-sections">
                         <section><h3>Problem</h3><p id="case-modal-problem"></p></section>
                         <section><h3>Approach &amp; Tools</h3><p id="case-modal-approach"></p></section>
@@ -346,7 +359,8 @@
                 <div class="design-modal-content">
                     <span class="design-modal-category" id="design-modal-category"></span>
                     <h2 id="design-modal-title"></h2>
-                                        <p class="design-modal-context" id="design-modal-context" hidden></p>
+                    <p class="design-modal-role"><strong>My role:</strong> Design and artwork by Babatunde John.</p>
+                    <p class="design-modal-context" id="design-modal-context" hidden></p>
                     <p class="design-modal-description" id="design-modal-description" hidden></p>
                     <div class="design-meta" id="design-meta-colours" hidden>
                         <h3>Brand Colours</h3>
